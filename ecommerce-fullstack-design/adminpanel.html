@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Manage Products</title>
+  <link rel="stylesheet" href="adminpannel.css">
+</head>
+<body>
+
+<div class="bg-animation">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+</div>
+
+<div class="admin-container">
+  <aside class="admin-sidebar">
+    <div class="brand-logo"><i class="fas fa-user-shield"></i> Admin</div>
+    <nav>
+      <a href="#" class="active"><i class="fas fa-box"></i> Products</a>
+      <a href="task1.html"><i class="fas fa-eye"></i> View Site</a>
+      <a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1>Product Management</h1>
+      <button class="auth-btn" onclick="toggleModal()">
+        <i class="fas fa-plus"></i> <span>Add Product</span>
+      </button>
+    </header>
+
+    <div class="product-grid-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminProductList">
+          </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<div id="productModal" class="modal-overlay">
+  <div class="auth-right modal-content">
+    <h2 id="modalTitle">Add New Product</h2>
+    <form id="productForm">
+      <div class="input-group">
+        <i class="fas fa-tag"></i>
+        <input type="text" id="pName" placeholder="Product Name" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-layer-group"></i>
+        <input type="text" id="pCategory" placeholder="Category" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-dollar-sign"></i>
+        <input type="number" id="pPrice" placeholder="Price" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-cubes"></i>
+        <input type="number" id="pStock" placeholder="Stock Quantity" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-image"></i>
+        <input type="text" id="pImage" placeholder="Image URL">
+      </div>
+      <div class="modal-actions">
+  <button type="submit" class="auth-btn">Save Product</button>
+  <button type="button" class="auth-btn btn-secondary" onclick="toggleModal()">Cancel</button>
+</div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const API_URL = 'http://localhost:5000/api/products';
+
+  // Load Products
+  async function fetchAdminProducts() {
+    const res = await fetch(API_URL);
+    const products = await res.json();
+    const tableBody = document.getElementById('adminProductList');
+    
+    tableBody.innerHTML = products.map(p => `
+      <tr>
+        <td><img src="${p.image}" width="50"></td>
+        <td>${p.name}</td>
+        <td>${p.category}</td>
+        <td>$${p.price}</td>
+        <td>${p.stock}</td>
+        <td>
+          <button class="action-btn delete" onclick="deleteProduct('${p.id}')"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // Delete Product
+  async function deleteProduct(id) {
+    if(confirm('Delete this product?')) {
+      await fetch();
+      fetchAdminProducts();
+    }
+  }
+
+  // Toggle Modal
+  function toggleModal() {
+    const modal = document.getElementById('productModal');
+    modal.classList.toggle('active');
+  }
+
+  // Form Submission (Create)
+  document.getElementById('productForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const product = {
+      name: document.getElementById('pName').value,
+      category: document.getElementById('pCategory').value,
+      price: document.getElementById('pPrice').value,
+      stock: document.getElementById('pStock').value,
+      image: document.getElementById('pImage').value || 'https://via.placeholder.com/150'
+    };
+
+    await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(product)
+    });
+
+    toggleModal();
+    fetchAdminProducts();
+  });
+
+  window.onload = fetchAdminProducts;
+</script>
+</body>
+</html>

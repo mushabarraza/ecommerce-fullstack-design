@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Welcome Back</title>
+<link rel="stylesheet" href="register.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Background Animation -->
+<div class="bg-animation">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+  <div class="shape shape-4"></div>
+</div>
+
+<div class="auth-container">
+  <!-- Left Side - Branding -->
+  <div class="auth-left">
+    <div class="brand-content">
+      <div class="brand-logo">
+        <i class="fas fa-shopping-bag"></i>
+      </div>
+      <h1>Welcome Back!</h1>
+      <p>Sign in to continue your shopping experience</p>
+      
+      <div class="features">
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Track Your Orders</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Save Favorites</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Quick Checkout</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side - Form -->
+  <div class="auth-right">
+    <div class="auth-box">
+      <div class="auth-header">
+        <h2>Sign In</h2>
+        <p>Welcome back! Please login to your account</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="loginEmail" placeholder="Email Address" required>
+          <span class="input-border"></span>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="Password" required>
+          <button type="button" class="toggle-password" id="togglePasswordLogin">
+            <i class="fas fa-eye"></i>
+          </button>
+          <span class="input-border"></span>
+        </div>
+
+        <div class="form-options">
+          <div class="checkbox-group">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember me</label>
+          </div>
+          <a href="#" class="forgot-password">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="auth-btn">
+          <span>Sign In</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+
+      <div class="social-login">
+        <button class="social-btn google">
+          <i class="fab fa-google"></i>
+          <span>Google</span>
+        </button>
+        <button class="social-btn facebook">
+          <i class="fab fa-facebook-f"></i>
+          <span>Facebook</span>
+        </button>
+      </div>
+
+      <p class="switch-auth">
+        Don't have an account? 
+        <a href="register.html">Sign Up</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMessage">Success!</span>
+</div>
+
+<script>
+// Base URL for your backend - Change this if you deploy your server
+const API_URL = 'http://localhost:5000/api';
+
+// ===== TOAST NOTIFICATION (Kept same as your UI) =====
+function showToast(message, type = 'success') {
+  const toast = document.getElementById('toast');
+  const toastMessage = document.getElementById('toastMessage');
+  if(!toast || !toastMessage) return;
+
+  toastMessage.textContent = message;
+  toast.classList.remove('show', 'error');
+  
+  if (type === 'error') {
+    toast.classList.add('error');
+    toast.querySelector('i').className = 'fas fa-exclamation-circle';
+  } else {
+    toast.querySelector('i').className = 'fas fa-check-circle';
+  }
+  
+  setTimeout(() => toast.classList.add('show'), 10);
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ===== SIGN UP FORM (UPDATED FOR BACKEND) =====
+const signupForm = document.getElementById('signupForm');
+if (signupForm) {
+  signupForm.addEventListener('submit', async function(e) { // Added 'async'
+    e.preventDefault();
+    
+    const submitBtn = this.querySelector('.auth-btn');
+    const name = document.getElementById('signupName').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const password = document.getElementById('signupPassword').value;
+    const terms = document.getElementById('terms').checked;
+    
+    // UI Validation
+    if (!name || !email || password.length < 6 || !terms) {
+      showToast('Please fill all fields correctly', 'error');
+      return;
+    }
+    
+    submitBtn.classList.add('loading');
+    submitBtn.querySelector('span').textContent = 'Connecting to Server...';
+    
+    try {
+      // REAL API CALL TO BACKEND
+      const response = await fetch(`${API_URL}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        showToast('Account created! Redirecting to login...', 'success');
+        setTimeout(() => window.location.href = 'login.html', 2000);
+      } else {
+        showToast(data.error || 'Registration failed', 'error');
+      }
+    } catch (error) {
+      showToast('Server is offline. Start your node server!', 'error');
+    } finally {
+      submitBtn.classList.remove('loading');
+      submitBtn.querySelector('span').textContent = 'Create Account';
+    }
+  });
+}
+
+// ===== LOGIN FORM (UPDATED FOR BACKEND) =====
+const loginForm = document.getElementById('loginForm');
+if (loginForm) {
+  loginForm.addEventListener('submit', async function(e) { // Added 'async'
+    e.preventDefault();
+    
+    const submitBtn = this.querySelector('.auth-btn');
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const remember = document.getElementById('remember').checked;
+    
+    submitBtn.classList.add('loading');
+    submitBtn.querySelector('span').textContent = 'Verifying...';
+    
+    try {
+      // REAL API CALL TO BACKEND
+      const response = await fetch(`${API_URL}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // IMPORTANT: Save the JWT token and User Info
+        localStorage.setItem('token', data.token); 
+        localStorage.setItem('currentUser', JSON.stringify(data.user));
+        localStorage.setItem('loggedIn', 'true');
+        
+        if (remember) localStorage.setItem('rememberMe', 'true');
+
+        showToast('Login successful!', 'success');
+        setTimeout(() => window.location.href = 'task1.html', 1500);
+      } else {
+        showToast(data.error || 'Invalid credentials', 'error');
+      }
+    } catch (error) {
+      showToast('Connection error. Check backend.', 'error');
+    } finally {
+      submitBtn.classList.remove('loading');
+      submitBtn.querySelector('span').textContent = 'Sign In';
+    }
+  });
+}
+
+</script>
+
+</body>
+</html>

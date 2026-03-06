@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart</title>
+  <link rel="stylesheet" href="cart.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="mobile-sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Mobile Sidebar Menu -->
+<div class="mobile-sidebar" id="mobileSidebar">
+  <button class="sidebar-close" id="sidebarClose">×</button>
+  
+  <div class="sidebar-user">
+    <div class="user-avatar">
+      <i class="fas fa-user"></i>
+    </div>
+    <div class="user-links">
+      <a href="login.html">Sign in</a> | <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="task1.html" class="sidebar-link">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="categories.html" class="sidebar-link">
+      <i class="fas fa-list"></i>
+      <span>Categories</span>
+    </a>
+    <a href="favorites.html" class="sidebar-link">
+      <i class="fas fa-heart"></i>
+      <span>Favorites</span>
+    </a>
+    <a href="orders.html" class="sidebar-link">
+      <i class="fas fa-box"></i>
+      <span>My orders</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <nav class="sidebar-nav">
+    <a href="settings.html" class="sidebar-link">
+      <i class="fas fa-globe"></i>
+      <span>English | USD</span>
+    </a>
+    <a href="contact.html" class="sidebar-link">
+      <i class="fas fa-headset"></i>
+      <span>Contact us</span>
+    </a>
+    <a href="about.html" class="sidebar-link">
+      <i class="fas fa-building"></i>
+      <span>About</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-footer">
+    <a href="user-agreement.html">User agreement</a>
+    <a href="partnership.html">Partnership</a>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <button class="mobile-menu-btn" id="menuBtn" onclick="openMobileSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="logo">
+      <i class="fa-solid fa-bag-shopping"></i> Brand
+    </div>
+  </div>
+  <div class="nav-icons">
+    <span><i class="fas fa-user"></i> Profile</span>
+    <span><i class="fas fa-envelope"></i> Message</span>
+    <span><i class="fas fa-box"></i> Orders</span>
+    <span><i class="fa-solid fa-cart-shopping"></i> My cart</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="page-header">
+    <button class="btn-back-mobile" onclick="history.back()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <h2>Shopping cart</h2>
+  </div>
+
+  <div class="cart-layout">
+
+    <!-- LEFT SIDE - CART ITEMS -->
+    <div class="cart-items">
+
+      <!-- CART ITEM 1 -->
+      <div class="cart-item">
+        <img src="shirt.jpg" alt="T-shirt" />
+        <div class="item-info">
+          <h4>T-shirts with multiple colors, for men</h4>
+          <p class="item-specs">Size: medium, Color: blue</p>
+          <p class="seller">Seller: Artel Market</p>
+          <div class="item-buttons">
+            <button class="btn-remove">Remove</button>
+            <button class="btn-save">Save for later</button>
+          </div>
+        </div>
+        <div class="item-price-section">
+          <h4 class="price">$78.99</h4>
+          <div class="quantity-controls">
+            <button class="qty-btn minus">−</button>
+            <input type="number" value="2" min="1" class="qty-input" readonly>
+            <button class="qty-btn plus">+</button>
+          </div>
+          <button class="btn-more">⋮</button>
+        </div>
+      </div>
+
+      <!-- CART ITEM 2 -->
+      <div class="cart-item">
+        <img src="bag.jpg" alt="Backpack" />
+        <div class="item-info">
+          <h4>Solid Backpack blue jeans large size</h4>
+          <p class="item-specs">Size: medium, Color: blue</p>
+          <p class="seller">Seller: Artel Market</p>
+          <div class="item-buttons">
+            <button class="btn-remove">Remove</button>
+            <button class="btn-save">Save for later</button>
+          </div>
+        </div>
+        <div class="item-price-section">
+          <h4 class="price">$78.99</h4>
+          <div class="quantity-controls">
+            <button class="qty-btn minus">−</button>
+            <input type="number" value="1" min="1" class="qty-input" readonly>
+            <button class="qty-btn plus">+</button>
+          </div>
+          <button class="btn-more">⋮</button>
+        </div>
+      </div>
+
+      <!-- CART ITEM 3 -->
+      <div class="cart-item">
+        <img src="sofa-lamp.jpg" alt="Water boiler" />
+        <div class="item-info">
+          <h4>Water boiler black for kitchen, 1200 Watt</h4>
+          <p class="item-specs">Size: medium, Color: blue</p>
+          <p class="seller">Seller: Artel Market</p>
+          <div class="item-buttons">
+            <button class="btn-remove">Remove</button>
+            <button class="btn-save">Save for later</button>
+          </div>
+        </div>
+        <div class="item-price-section">
+          <h4 class="price">$78.99</h4>
+          <div class="quantity-controls">
+            <button class="qty-btn minus">−</button>
+            <input type="number" value="2" min="1" class="qty-input" readonly>
+            <button class="qty-btn plus">+</button>
+          </div>
+          <button class="btn-more">⋮</button>
+        </div>
+      </div>
+
+      <!-- Desktop Back to Shop Button -->
+      <div class="cart-actions desktop-only">
+        <button class="btn-back">
+          <i class="fas fa-arrow-left"></i> Back to shop
+        </button>
+        <button class="btn-remove-all">Remove all</button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE - CART SUMMARY -->
+    <div class="cart-summary">
+
+      <!-- Coupon Box (Desktop Only) -->
+      <div class="coupon-box desktop-only">
+        <p>Have a coupon?</p>
+        <div class="coupon-input">
+          <input type="text" placeholder="Add coupon">
+          <button>Apply</button>
+        </div>
+      </div>
+
+      <!-- Summary Box -->
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Items (3):</span>
+          <span>$32.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping:</span>
+          <span>$10.00</span>
+        </div>
+        <div class="summary-row tax">
+          <span>Tax:</span>
+          <span>$7.00</span>
+        </div>
+        <hr>
+        <div class="summary-row total">
+          <span>Total:</span>
+          <span>$220.00</span>
+        </div>
+        <button class="checkout-btn">Checkout (3 items)</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Services Section (Desktop Only) -->
+  <section class="services desktop-only">
+    <div class="services-container">
+      <div class="service-item">
+        <div class="service-icon">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div class="service-text">
+          <h4>Secure payment</h4>
+          <p>Have you ever finally just</p>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+        <div class="service-text">
+          <h4>Customer support</h4>
+          <p>Have you ever finally just</p>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">
+          <i class="fa-solid fa-truck"></i>
+        </div>
+        <div class="service-text">
+          <h4>Free delivery</h4>
+          <p>Have you ever finally just</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVED FOR LATER SECTION -->
+  <section class="saved-section">
+    <h3>Saved for later</h3>
+    <div class="saved-grid">
+      <div class="saved-card">
+        <img src="iphone-2.jpg" alt="Product">
+        <p class="saved-price">$57.70</p>
+        <span class="saved-title">Regular Fit Resort Shirt</span>
+        <div class="saved-actions">
+          <button class="btn-move-cart">Move to cart</button>
+          <button class="btn-remove-saved">Remove</button>
+        </div>
+      </div>
+      <div class="saved-card">
+        <img src="iphone 3.jpg" alt="Product">
+        <p class="saved-price">$57.70</p>
+        <span class="saved-title">Regular Fit Resort Shirt</span>
+        <div class="saved-actions">
+          <button class="btn-move-cart">Move to cart</button>
+          <button class="btn-remove-saved">Remove</button>
+        </div>
+      </div>
+      <div class="saved-card">
+        <img src="watch.jpg" alt="Product">
+        <p class="saved-price">$57.70</p>
+        <span class="saved-title">Regular Fit Resort Shirt</span>
+        <div class="saved-actions">
+          <button class="btn-move-cart">Move to cart</button>
+          <button class="btn-remove-saved">Remove</button>
+        </div>
+      </div>
+      <div class="saved-card desktop-only">
+        <img src="laptop.jpg" alt="Product">
+        <p class="saved-price">$57.70</p>
+        <span class="saved-title">Regular Fit Resort Shirt</span>
+        <div class="saved-actions">
+          <button class="btn-move-cart">Move to cart</button>
+          <button class="btn-remove-saved">Remove</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER (Desktop Only) -->
+  <div class="promo desktop-only">
+    <div>
+      <h3>Super discount on more than 100 USD</h3>
+      <p>Have you ever finally just write dummy info</p>
+    </div>
+    <button>Shop now</button>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="logo-colored.png" alt="">
+      </div>
+      <p>Best information about the company gies here but now lorem ipsum is</p>
+      <div class="social-icons">
+        <a href=""><img src="Fill 183.png"></a>
+        <a href=""><img src="twitter3.png"></a>
+        <a href=""><img src="linkedin3.png"></a>
+        <a href=""><img src="instagram3.png"></a>
+        <a href=""><img src="youtube3.png"></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h4>About</h4>
+        <a href="#">About Us</a>
+        <a href="#">Find store</a>
+        <a href="#">Categories</a>
+        <a href="#">Blogs</a>
+      </div>
+      <div>
+        <h4>Partnership</h4>
+        <a href="#">About Us</a>
+        <a href="#">Find store</a>
+        <a href="#">Categories</a>
+        <a href="#">Blogs</a>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Money Refund</a>
+        <a href="#">Shipping</a>
+        <a href="#">Contact us</a>
+      </div>
+      <div>
+        <h4>For users</h4>
+        <a href="#">Login</a>
+        <a href="#">Register</a>
+        <a href="#">Settings</a>
+        <a href="#">My Orders</a>
+      </div>
+      <div class="footer-app">
+        <h4>Get app</h4>
+        <a href=""><img src="apple.png"></a>
+        <a href=""><img src="googleplay.png"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2023 Ecommerce.</span>
+    <div class="language">
+      <img src="https://flagcdn.com/w20/us.png" alt="">
+      English
+    </div>
+  </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+// Mobile Sidebar Toggle
+function openMobileSidebar() {
+  document.getElementById('mobileSidebar').classList.add('active');
+  document.getElementById('sidebarOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSidebar() {
+  document.getElementById('mobileSidebar').classList.remove('active');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('sidebarClose').addEventListener('click', closeSidebar);
+document.getElementById('sidebarOverlay').addEventListener('click', closeSidebar);
+
+// Quantity Controls
+document.querySelectorAll('.quantity-controls').forEach(control => {
+  const minusBtn = control.querySelector('.minus');
+  const plusBtn = control.querySelector('.plus');
+  const input = control.querySelector('.qty-input');
+
+  minusBtn.addEventListener('click', () => {
+    let value = parseInt(input.value);
+    if (value > 1) {
+      input.value = value - 1;
+      updateTotal();
+    }
+  });
+
+  plusBtn.addEventListener('click', () => {
+    let value = parseInt(input.value);
+    input.value = value + 1;
+    updateTotal();
+  });
+});
+
+// Update Total (placeholder function)
+function updateTotal() {
+  console.log('Total updated');
+  // Add your calculation logic here
+}
+
+// Remove item functionality
+document.querySelectorAll('.btn-remove').forEach(btn => {
+  btn.addEventListener('click', function() {
+    if(confirm('Remove this item from cart?')) {
+      this.closest('.cart-item').remove();
+      updateTotal();
+    }
+  });
+});
+
+// Save for later functionality
+document.querySelectorAll('.btn-save').forEach(btn => {
+  btn.addEventListener('click', function() {
+    alert('Item saved for later!');
+    this.closest('.cart-item').remove();
+  });
+});
+
+// Move to cart functionality
+document.querySelectorAll('.btn-move-cart').forEach(btn => {
+  btn.addEventListener('click', function() {
+    alert('Item moved to cart!');
+    this.closest('.saved-card').remove();
+  });
+});
+
+// Remove saved item functionality
+document.querySelectorAll('.btn-remove-saved').forEach(btn => {
+  btn.addEventListener('click', function() {
+    if(confirm('Remove this item?')) {
+      this.closest('.saved-card').remove();
+    }
+  });
+});
+
+// Remove all items
+const removeAllBtn = document.querySelector('.btn-remove-all');
+if(removeAllBtn) {
+  removeAllBtn.addEventListener('click', function() {
+    if(confirm('Remove all items from cart?')) {
+      document.querySelectorAll('.cart-item').forEach(item => item.remove());
+      alert('Cart cleared!');
+    }
+  });
+}
+</script>
+
+</body>
+</html>
